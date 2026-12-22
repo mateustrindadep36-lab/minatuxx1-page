@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Minatuxx1</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --accent: #9d5cff;
+      --accent-strong: #7a35e8;
+      --text: #f8f7ff;
+      --muted: #b9b5c8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      overflow-x: hidden;
+      padding: 32px 18px;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      color: var(--text);
+      background: #08070d url("fundo2.gif") center / cover fixed no-repeat;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 50% 20%, rgba(123, 79, 182, 0.14), transparent 28rem),
+        linear-gradient(180deg, rgba(8, 7, 13, 0.18), rgba(8, 7, 13, 0.72));
+      backdrop-filter: blur(2px);
+    }
+
+    main {
+      width: min(100%, 420px);
+      text-align: center;
+      animation: enter 0.65s ease-out both;
+    }
+
+    .profile {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 14px;
+    }
+
+    .avatar {
+      width: 112px;
+      height: 112px;
+      display: block;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid rgba(255, 255, 255, 0.72);
+      box-shadow:
+        0 0 0 6px rgba(255, 255, 255, 0.06),
+        0 16px 40px rgba(0, 0, 0, 0.48);
+    }
+
+    .status {
+      position: absolute;
+      right: 5px;
+      bottom: 7px;
+      width: 18px;
+      height: 18px;
+      border: 3px solid #17131f;
+      border-radius: 50%;
+      background: #57d68d;
+      box-shadow: 0 0 14px rgba(87, 214, 141, 0.8);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.55rem;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      text-shadow: 0 3px 18px rgba(0, 0, 0, 0.72);
+    }
+
+    .tagline {
+      margin: 7px 0 24px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+    }
+
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .link {
+      position: relative;
+      min-height: 64px;
+      display: grid;
+      grid-template-columns: 44px 1fr 44px;
+      align-items: center;
+      overflow: hidden;
+      padding: 9px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      color: var(--text);
+      background: rgba(22, 19, 31, 0.72);
+      box-shadow:
+        0 12px 35px rgba(0, 0, 0, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      text-decoration: none;
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .link::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 3px;
+      background: var(--accent);
+      opacity: 0;
+      transition: opacity 0.18s ease;
+    }
+
+    .link:hover,
+    .link:focus-visible {
+      transform: translateY(-3px);
+      border-color: rgba(157, 92, 255, 0.58);
+      background: rgba(32, 27, 44, 0.82);
+      outline: none;
+    }
+
+    .link:hover::before,
+    .link:focus-visible::before {
+      opacity: 1;
+    }
+
+    .icon {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.09);
+    }
+
+    .icon svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    .copy {
+      grid-column: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+      text-align: left;
+    }
+
+    .name {
+      font-size: 0.98rem;
+      font-weight: 750;
+    }
+
+    .handle {
+      color: var(--muted);
+      font-size: 0.79rem;
+    }
+
+    .arrow {
+      grid-column: 3;
+      color: #aaa4b8;
+      font-size: 1.15rem;
+      transition: transform 0.18s ease;
+    }
+
+    .link:hover .arrow {
+      transform: translateX(3px);
+    }
+
+    .music {
+      width: 100%;
+      min-height: 50px;
+      margin-top: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      color: var(--text);
+      background: rgba(22, 19, 31, 0.72);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.24);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      font: 700 0.9rem Inter, "Segoe UI", Arial, sans-serif;
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .music:hover,
+    .music:focus-visible {
+      transform: translateY(-2px);
+      border-color: rgba(157, 92, 255, 0.58);
+      outline: none;
+    }
+
+    @media (min-width: 720px) {
+      main {
+        width: 520px;
+      }
+
+      .avatar {
+        width: 128px;
+        height: 128px;
+      }
+
+      h1 {
+        font-size: 1.75rem;
+      }
+
+      .links {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+
+      .link {
+        min-height: 118px;
+        grid-template-columns: 1fr;
+        justify-items: center;
+        padding: 14px 10px;
+      }
+
+      .icon {
+        width: 42px;
+        height: 42px;
+      }
+
+      .copy {
+        align-items: center;
+        text-align: center;
+      }
+
+      .arrow {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      main {
+        animation: none;
+      }
+
+      .link,
+      .music,
+      .arrow {
+        transition: none;
+      }
+    }
+
+    @keyframes enter {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="profile">
+      <img class="avatar" src="avatar.gif" alt="Avatar de Minatuxx1">
+      <span class="status" aria-label="Online"></span>
+    </div>
+
+    <h1>Minatuxx1</h1>
+    <p class="tagline">Dalee Grêmio</p>
+
+    <nav class="links" aria-label="Redes sociais">
+      <a class="link" href="https://www.instagram.com/mateustrinndade" target="_blank" rel="noopener noreferrer">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2Zm0 2A3.8 3.8 0 0 0 4 7.8v8.4A3.8 3.8 0 0 0 7.8 20h8.4a3.8 3.8 0 0 0 3.8-3.8V7.8A3.8 3.8 0 0 0 16.2 4H7.8ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.25-2.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5Z"/></svg>
+        </span>
+        <span class="copy">
+          <span class="name">Instagram</span>
+          <span class="handle">@mateustrinndade</span>
+        </span>
+        <span class="arrow" aria-hidden="true">›</span>
+      </a>
+
+      <a class="link" href="https://discord.com/users/1064001579683958876" target="_blank" rel="noopener noreferrer">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M19.73 5.33A17.7 17.7 0 0 0 15.35 4l-.44.88-.22.44a16.2 16.2 0 0 0-5.38 0l-.66-1.32a17.7 17.7 0 0 0-4.38 1.33C1.5 9.1.82 12.77 1.12 16.38A17.8 17.8 0 0 0 6.5 19.1l1.1-1.52a11.5 11.5 0 0 1-1.78-.86l.43-.34c3.43 1.58 7.13 1.58 10.5 0l.45.34c-.57.34-1.17.62-1.8.86l1.1 1.52a17.8 17.8 0 0 0 5.38-2.72c.35-4.18-.6-7.82-2.15-11.05ZM8.7 14.28c-1.02 0-1.86-.94-1.86-2.1 0-1.15.82-2.1 1.86-2.1 1.05 0 1.88.95 1.86 2.1 0 1.16-.81 2.1-1.86 2.1Zm6.6 0c-1.02 0-1.86-.94-1.86-2.1 0-1.15.82-2.1 1.86-2.1 1.05 0 1.88.95 1.86 2.1 0 1.16-.81 2.1-1.86 2.1Z"/></svg>
+        </span>
+        <span class="copy">
+          <span class="name">Discord</span>
+          <span class="handle">@minatuuxx1</span>
+        </span>
+        <span class="arrow" aria-hidden="true">›</span>
+      </a>
+
+      <a class="link" href="https://www.tiktok.com/@minatuxx1?_r=1&amp;_t=ZS-9CR9RuuXIfa" target="_blank" rel="noopener noreferrer">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M16.7 2c.28 2.38 1.55 3.79 4.3 3.97v3.18a9.3 9.3 0 0 1-4.25-.99v6.3a6.46 6.46 0 1 1-5.57-6.39v3.25a3.25 3.25 0 1 0 2.38 3.13V2h3.14Z"/></svg>
+        </span>
+        <span class="copy">
+          <span class="name">TikTok</span>
+          <span class="handle">@minatuxx1</span>
+        </span>
+        <span class="arrow" aria-hidden="true">›</span>
+      </a>
+    </nav>
+
+    <button class="music" id="music-button" type="button" aria-pressed="false">
+      ▶ Tocar música
+    </button>
+  </main>
+
+  <audio id="music" loop preload="auto" src="musica.webm"></audio>
+  <script>
+    const music = document.getElementById("music");
+    const button = document.getElementById("music-button");
+
+    function setPlaying(isPlaying) {
+      button.textContent = isPlaying ? "❚❚ Pausar música" : "▶ Tocar música";
+      button.setAttribute("aria-pressed", String(isPlaying));
+    }
+
+    button.addEventListener("click", async () => {
+      if (music.paused) {
+        try {
+          await music.play();
+          setPlaying(true);
+        } catch (error) {
+          setPlaying(false);
+        }
+      } else {
+        music.pause();
+        setPlaying(false);
+      }
+    });
+
+    music.addEventListener("play", () => setPlaying(true));
+    music.addEventListener("pause", () => setPlaying(false));
+  </script>
+</body>
+</html>
